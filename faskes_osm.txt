@@ -1,0 +1,225 @@
+106.4195296|-6.3262886|clinic|Puskesmas Cikuya
+106.5546724|-6.2807043|clinic|Klinik Dokter Lius Djuliadi
+106.6723342|-6.3425415|clinic|Klinik Pratama Polres Tangsel
+106.6666580|-6.3399646|clinic|Klinik Amarapura
+106.7208135|-6.3440544|hospital|RSIA Buah Hati Pamulang
+106.7390851|-6.3379705|hospital|RSUD Tangerang Selatan
+106.6637007|-6.2811906|clinic|Klinik Selaras
+106.6819356|-6.3009346|hospital|Rumah Sakit Trijata
+106.7088202|-6.3260199|clinic|Klinik Kimia Farma
+106.7091275|-6.3260053|clinic|Klinik Sehati
+106.7181584|-6.3243139|clinic|My Clinic x dr. Arvianti
+106.7105104|-6.3085615|clinic|dr Yuli
+106.7094375|-6.2955553|clinic|Puskesmas Jombang
+106.7619530|-6.3397972|hospital|universitas terbuka pondok cabe
+106.7465222|-6.3221451|clinic|Klinik Suzie BAS
+106.7585278|-6.3059570|clinic|Klinik Pratama Berkah Salamah
+106.7738690|-6.3045436|hospital|Plong Cireundeu Totok Punggung
+106.4678327|-6.2641816|clinic|Puskesmas Tigaraksa
+106.4669336|-6.2622821|clinic|Klinik BPJS Omega Tigaraksa
+106.4688995|-6.2555555|clinic|Klinik Puri Sehat
+106.4707179|-6.2524067|clinic|PUSKESMAS PASIR NANGKA
+106.5104818|-6.2263277|hospital|Rumah Sakit Mulia Insani
+106.5305427|-6.1713877|clinic|Klinik Mutiara Bunda
+106.6119153|-6.2637790|clinic|Klinik Lestari Asih
+106.6079852|-6.2544702|hospital|RS Murni Asih
+106.5979602|-6.2250421|hospital|Siloam Hospital
+106.6278973|-6.2434879|clinic|Moms & Child Clinic
+106.5492658|-6.1722077|clinic|Klinik Karunia Bunda
+106.5520513|-6.1716490|hospital|Rumah Sakit Primaya
+106.5660350|-6.1754010|clinic|Klinik Kutajaya
+106.5625736|-6.1719717|clinic|Klinik Sehati
+106.5816014|-6.1719019|clinic|Klinik dr. Pranoto
+106.5892650|-6.1899995|hospital|RSIA Bunda Sejati Jatiuwung
+106.5981519|-6.1884001|clinic|Kusuma
+106.5986805|-6.1867707|clinic|Khadimul Insan
+106.5993686|-6.1877171|clinic|Klinik Pratama
+106.6046757|-6.1877996|hospital|IGD RS An-Nisa Tangerang
+106.6132716|-6.1853305|clinic|Klinik Karya Agung Medika
+106.5926167|-6.1830654|hospital|RSIA Gebang Medika
+106.5966847|-6.1817498|clinic|Harapan Candi Kencana
+106.6193620|-6.1956678|clinic|Klinik AI Kartika
+106.6151283|-6.1954210|hospital|RS Tiara Tangerang
+106.6232659|-6.1948774|clinic|Klinik Karawaci Medika
+106.6317124|-6.1838315|clinic|Klinik YKS
+106.6252084|-6.1778051|hospital|RS Melati
+106.6267197|-6.1804203|clinic|SAMedika
+106.6202172|-6.1765842|hospital|RSIA Pratiwi
+106.6258226|-6.1747232|clinic|Klinik Bhayangkara Tangerang
+106.6315275|-6.1720419|hospital|Rumah Sakit TK. IV. Daan Mogot
+106.7305736|-6.2644254|clinic|Puskesmas Jurangmangu TImur
+106.7339174|-6.2628172|hospital|KlinikDK Ceger Pondok Aren
+106.7046026|-6.2278853|hospital|Puskesmas Ciledug
+106.7209531|-6.2307031|hospital|RS Mutiara Bunda Ciledug
+106.7197178|-6.2280192|clinic|Medical Care Clinic
+106.7041711|-6.1984296|hospital|Mandaya Royal Hospital Puri
+106.7019486|-6.1777392|hospital|Akupunktur Ben Biao
+106.5492162|-6.1559314|clinic|Puskesmas Pasar Kemis
+106.5709787|-6.1559871|hospital|Puskesmas Kutabumi
+106.5805901|-6.1543695|hospital|RSIA Bunda Sejahtera
+106.6430735|-6.1662715|hospital|Rumah Bersalin Metta Medika
+106.6658621|-6.1185486|clinic|Medical Service Assistance
+106.7467743|-6.2599828|clinic|Klinik Amanda
+106.7567132|-6.2581316|hospital|RSUD PESANGGRAHAN
+106.5325140|-6.2835650|clinic|Puskesmas Panongan
+106.6346493|-6.3594146|clinic|Puskesmas Suradita
+106.6378084|-6.3508097|hospital|Rumah Sakit Selaras
+106.5814418|-6.3179978|clinic|PUSKESMAS CARINGIN
+106.5626917|-6.2855098|clinic|Unit Kesehatan PPI Curug
+106.5889852|-6.2985114|clinic|Puskesmas Legok
+106.6302640|-6.2937475|clinic|Puskesmas Pagedangan
+106.6773416|-6.3550159|clinic|Balai Kesehatan Puspiptek
+106.6857084|-6.3463007|hospital|RS Hermina Serpong
+106.7135364|-6.3561310|clinic|Puskesmas Bakti Jaya
+106.7056362|-6.3436900|clinic|KPKM Buaran FK UIN Syarif Hidayatullah Jakarta
+106.7153313|-6.3301556|clinic|Puskesmas Benda Baru
+106.7192828|-6.3438855|hospital|Rumah Sakit Permata Pamulang
+106.7207675|-6.3439700|hospital|Rumah Sakit Ibu dan Anak Buah Hati Pamulang
+106.7341493|-6.3523251|clinic|Klinik Mitra Sehat
+106.7336880|-6.3447707|hospital|RSB Permata Sarana Husada
+106.7274092|-6.3295538|clinic|Puskesmas Bambu Apus
+106.7386145|-6.3375999|hospital|RSUD Tangerang Selatan
+106.6503676|-6.3178818|clinic|Klinik Atma Jaya
+106.6810925|-6.3180641|clinic|Puskesmas Rawabuntu
+106.6795894|-6.3091244|clinic|Klinik Amira
+106.6629520|-6.2816309|clinic|Smiling
+106.6696878|-6.2980505|hospital|Eka Hospital BSD
+106.6685280|-6.2963166|hospital|RS. Khusus THT-Bedah KL Proklamasi BSD
+106.6801437|-6.3008707|clinic|Klinik Qonita
+106.6889315|-6.3002394|clinic|Puskesmas Rawa Mekar Jaya
+106.6842698|-6.2942773|hospital|Rumah Sakit RIS
+106.6677787|-6.2842949|hospital|RS Medika BSD
+106.7075661|-6.3252325|hospital|Puskesmas Pondok Benda
+106.7162584|-6.3130831|clinic|Puskesmas Situ Gintung
+106.7442084|-6.3252790|hospital|RS Sari Asih Ciputat
+106.7327731|-6.3125213|hospital|RS Buah Hati
+106.7047236|-6.2919022|hospital|RS Sari Asih Bintaro
+106.7049994|-6.2918205||RS Sari Asih Bintaro
+106.7094616|-6.2955766|clinic|Puskemas Jombang
+106.7082348|-6.2827021|hospital|Bintaro Women And Children Clinic
+106.7181136|-6.2760306|hospital|RSIA Bina Medika
+106.7301856|-6.2918752|clinic|Puskesmas Kampung Sawah
+106.7342456|-6.2950740|hospital|RSIA Dhia
+106.7398180|-6.2988481|hospital|RSIA Cinta Kasih Sawah Lama
+106.7245951|-6.2759422|hospital|RS Premier Bintaro
+106.7477624|-6.3574290|hospital|Mitra Keluarga Pamulang
+106.7504504|-6.3463553|hospital|Rumah Sakit Bhineka Bakti Husada
+106.7468689|-6.3276023|hospital|RSIA Bunda Ciputat
+106.7695454|-6.3399267|clinic|Puskesmas Kelurahan Pondok Cabe Ilir
+106.7526946|-6.3202299|clinic|UPT Puskesmas Kelurahan Pisangan
+106.7471678|-6.3095402|clinic|Puskesmas Ciputat
+106.7565103|-6.3079143|hospital|RS UIN Syarif Hidayatullah
+106.7474982|-6.3077819|clinic|Poliklinik & Rumah Bersalin Melania
+106.7534561|-6.3033443|hospital|Rumah Sakit Ibu dan Anak Raifa
+106.7567370|-6.3044415|clinic|Klinik Makmur Jaya
+106.7705282|-6.3123578|clinic|Klinik Dharma Bhakti Medika
+106.7594312|-6.3033358|clinic|Klinik Saraswati
+106.7594858|-6.3067353|hospital|Rumah Sakit Hermina Ciputat
+106.7719173|-6.3127418|hospital|RSIA Lestari
+106.7724146|-6.3066824|clinic|Klinik Medikatama
+106.7492841|-6.2997770|hospital|Rumah Sakit Viamedika
+106.7456523|-6.2897126|hospital|RS Helsa Ciputat
+106.7623758|-6.2983347|clinic|UPT Puskesmas Ciputat Timur
+106.7536381|-6.2825352|clinic|Posbindu Delima Merah I
+106.7511946|-6.2782595|clinic|Puskesmas Kelurahan Rengas
+106.7594298|-6.2878063|clinic|Klinik Panti Nugraha
+106.7703372|-6.2864159|hospital|Rumah Sakit Bhayangkara
+106.7619465|-6.2775332|clinic|Klinik Bintaro Asri
+106.7732088|-6.2921917|clinic|Gedung Medical Center
+106.7716310|-6.2918455|clinic|Klinik Remedial
+106.3863032|-6.2068740|clinic|Puskesmas Jayanti
+106.3864173|-6.2069957|clinic|Puskesmas Jayanti
+106.4766504|-6.2692678|hospital|RSUD Tigaraksa
+106.4707102|-6.2524660|clinic|PUSKESMAS PASIR NANGKA
+106.4856597|-6.2624712|clinic|Puskesmas Pembantu Kelurahan Kadu Agung
+106.5221634|-6.2736996|clinic|Puskesmas Panongan
+106.5215026|-6.2494935|hospital|Ciputra Hospital Tangerang
+106.5104269|-6.2265596|hospital|RS Mulia Insani Tangerang
+106.4394805|-6.1985744|clinic|Klinik Ririn
+106.4399833|-6.1986505|clinic|Puskesmas Desa Tobat
+106.4394694|-6.1977416|hospital|RSUD BALARAJA
+106.4363805|-6.1909541|clinic|Klinik Kubik
+106.3995007|-6.1548607|clinic|KLINIK YASMIN
+106.4040035|-6.1554834|clinic|POLINDES
+106.4071196|-6.1668658|clinic|PUSKESMAS PASIR AMPO
+106.4109743|-6.1554115|clinic|KLINIK PALA SARI
+106.4237840|-6.1516691|clinic|Puskesmas Kecamatan Sukamulya
+106.4576495|-6.1555203|clinic|Polindes
+106.5310286|-6.1664405|clinic|Klinik Kutajaya 2
+106.5623178|-6.2521079|hospital|RS Keluarga Kita
+106.5525633|-6.2248903|clinic|Klinik Adi Husada
+106.6060442|-6.2579238|hospital|RS Mentari Medang
+106.6101161|-6.2496158|hospital|RS Mitra Keluarga Gading Serpong
+106.6228320|-6.2552356|hospital|Bethsaida Hospital
+106.6103504|-6.2409297|hospital|RSU Siloam Kelapa Dua
+106.5985479|-6.2251927|hospital|Siloam Hospital Lippo Village
+106.6119504|-6.2338157|clinic|Klinik Reddorors Near Siloam Hospital
+106.6197787|-6.2357808|clinic|Klinik Siti Fatima
+106.6231623|-6.2361683|clinic|Puskesmas Kelurahan Kelapa Dua
+106.6259773|-6.2349343|clinic|Klinik Medika
+106.6245895|-6.2356405|clinic|Klinik Dr Gunawan
+106.6171164|-6.2265487|hospital|RS Qadr Islamic Village
+106.5625722|-6.2216866|hospital|RS Hermina Bitung
+106.5725514|-6.2010462|hospital|RS Arya Medika
+106.5830505|-6.1712947|clinic|Puskesmas Gembor
+106.6092809|-6.2098901|clinic|Klinik Harapan Ibu
+106.6307461|-6.2146526|hospital|Primaya Hospital Tangerang
+106.6345091|-6.2007742|hospital|RSUD Kota Tangerang
+106.5916527|-6.1919982|hospital|RS Dinda
+106.6044930|-6.1875783|hospital|RS An-Nisa Tangerang
+106.6008441|-6.1703676|hospital|Rumah Sakit Sari Asih Sangiang
+106.5929642|-6.1714564|clinic|Puskesmas Gebang Raya
+106.6261211|-6.1792106|hospital|RS Sari Asih Karawaci
+106.6363846|-6.1699597|hospital|RSUD Kabupaten Tangerang
+106.6567688|-6.2656163|clinic|Puskesmas Pondok Jagung
+106.6517302|-6.2591789|hospital|RS Islam Asshobirin
+106.6923370|-6.2742456|clinic|UPT Puskesmas Parigi
+106.6896622|-6.2558752|clinic|UPT Puskesmas Pondok Kacang Timur
+106.6418456|-6.2470655|hospital|RS St. Carolus Summarecon Serpong
+106.6511220|-6.2449510|hospital|RS EMC Alam Sutera
+106.6550275|-6.2284684|clinic|Artemisia Women's & Children's Clinic
+106.6737557|-6.2352337|hospital|RS Insan Permata
+106.6887531|-6.2225052|hospital|RS Mulya Tangerang
+106.6834358|-6.2268913|hospital|RSU Permata Ibu Kunciran
+106.6968544|-6.2715157|hospital|RS Pondok Indah Bintaro
+106.7178095|-6.2630083|clinic|UPT Puskesmas Pondok Aren
+106.7180020|-6.2629787|clinic|UPT Puskesmas Pondok Aren
+106.7053221|-6.2601968|clinic|UKS SMP/SD An-Nisaa
+106.7305803|-6.2644764|hospital|Puskesmas Jurangmangu Timur
+106.7413097|-6.2708506|hospital|RS Mitra Keluarga Bintaro
+106.7186554|-6.2283916|hospital|RS Sari Asih Ciledug
+106.7114699|-6.2248797|hospital|Rumah Sakit Medika Lestari
+106.7452201|-6.2381015|hospital|Rumah Sakit Aminah
+106.7355220|-6.2379654|clinic|Puskesmas Cipadu
+106.6437055|-6.2223933|clinic|Puskesmas Panunggangan
+106.6416332|-6.2050819|hospital|Mayapada Hospital
+106.6482048|-6.1838815|hospital|RS EMC Tangerang
+106.6762801|-6.1941228|hospital|Puskesmas Kelurahan Cipondoh
+106.6761565|-6.1841229|hospital|RS Sari Asih Cipondoh
+106.7056276|-6.2208553|hospital|RSU Bhakti Asih
+106.7150764|-6.2100512|hospital|Rumah Sakit Karang Tengah Medika
+106.7021657|-6.2026408|clinic|Puskesmas Pondok Bahar
+106.7148865|-6.2042342|clinic|Klinik Metro Medika
+106.7236473|-6.1898007|clinic|Puskesmas Kembangan Selatan
+106.5624321|-6.1639976|clinic|Klinik dr. Sarwoko
+106.5777821|-6.1208191|clinic|KLINIK MEDIKA
+106.5936738|-6.1513086|hospital|RS Hermina Periuk
+106.6266861|-6.1694937|hospital|RS Hermina Tangerang
+106.6299717|-6.1638787|hospital|RSI Sari Asih Ar Rahmah Tangerang
+106.6345440|-6.1624964|hospital|RSUP Dr. Sitanala
+106.5525865|-6.0927918|clinic|Klinik Adji Apgar
+106.5571509|-6.0963548|clinic|Klinik Dr. Yasir
+106.5733448|-6.1158185|clinic|Puskesmas Sepatan
+106.6553946|-6.1272818|hospital|Sentra Medika
+106.6549604|-6.1274179|hospital|RSU Cengkareng
+106.7515865|-6.2722098|clinic|Klinik Afiyah
+106.7644878|-6.2730271|clinic|Puskesmas Kelurahan Bintaro
+106.7560749|-6.2583370|clinic|Klinik Pratama
+106.7567585|-6.2580265|hospital|RSU Kecamatan Pesanggrahan
+106.7560814|-6.2521421|clinic|Puskesmas Kecamatan Pesanggrahan
+106.7549323|-6.2482287|clinic|Klinik Yadika
+106.6797682|-6.0586390|hospital|RS Hermina PIK 2
+106.6549696|-6.1274244||RSU Cengkareng
+106.7355795|-6.3450892|clinic|Puskesmas Pamulang
+106.5458031|-6.2249768|clinic|Puskesmas Bitung Jaya
+106.5510587|-6.0919866|clinic|Puskesmas Gintung
