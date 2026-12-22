@@ -31,7 +31,11 @@ let tool = 'voronoi', drawing = false, drawPts = [], lastArea = null, lastMclp =
 // ---------- map & panes ----------
 const map = L.map('map', {zoomControl: false, zoomSnap: 0.25, minZoom: 2, worldCopyJump: true}).setView([-6.2, 106.56], 10.5);
 L.control.zoom({position: 'bottomright'}).addTo(map);
-const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {attribution: '© OpenStreetMap contributors © CARTO · Natural Earth', subdomains: 'abcd', maxZoom: 19}).addTo(map);
+// peta dasar gratis tanpa API key: Esri Light/Dark Gray Canvas (ikut mode terang/gelap)
+const theme = document.documentElement.dataset.theme;
+const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const tiles = L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${dark ? 'Dark' : 'Light'}_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+  attribution: 'Peta dasar © Esri, HERE, Garmin, © OpenStreetMap contributors · Natural Earth', maxNativeZoom: 16, maxZoom: 19}).addTo(map);
 let tilesOk = null;
 tiles.on('tileload', () => { if (tilesOk !== true) { tilesOk = true; styleBase(); } });
 tiles.on('tileerror', () => { if (tilesOk === null) { tilesOk = false; styleBase(); } });
