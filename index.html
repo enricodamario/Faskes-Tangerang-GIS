@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perencana Lokasi Faskes Tangerang Raya</title>
+<meta name="claude:search" content="Web GIS untuk merencanakan lokasi fasilitas kesehatan di Tangerang Raya di atas peta dunia yang bisa di-zoom out. Empat alat analisis: wilayah layanan Voronoi/Thiessen dengan beban penduduk tiap faskes, peta kepadatan kernel density, rekomendasi lokasi puskesmas baru dengan optimasi maximal covering, dan analisis area dengan menggambar poligon. Dilengkapi mode presentasi langkah demi langkah. Tema navy tua, biru langit dan aksen oranye.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Sistem Informasi Geografis · Perencanaan fasilitas kesehatan · Tangerang Raya</p>
+    <h1 id="headline">Di mana puskesmas baru paling dibutuhkan di Tangerang Raya?</h1>
+    <p class="lede">Empat alat analisis spasial dalam satu peta: wilayah layanan tiap faskes (Voronoi), peta kepadatan (kernel density), rekomendasi lokasi baru dengan optimasi, dan analisis area yang bisa kamu gambar sendiri.</p>
+    <div class="actions">
+      <button class="btn acc" id="tour-start" type="button">▶ Mulai presentasi</button>
+      <button class="btn ghost" id="fs" type="button">Layar penuh</button>
+    </div>
+    <div class="kpis">
+      <div><b id="k-pop">–</b><span>penduduk (SP2020)</span></div>
+      <div><b id="k-fas">–</b><span>faskes terpetakan</span></div>
+      <div><b id="k-load" class="acc">–</b><span>warga per puskesmas terpetakan</span></div>
+      <div><b id="k-kec">49</b><span>kecamatan di 3 daerah</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="stage" id="stage">
+  <div id="map" aria-label="Peta dunia dengan sorotan Tangerang Raya"></div>
+
+  <aside class="panel float-l" id="panel">
+    <button class="collapse" id="collapse" type="button" aria-expanded="true">Alat analisis <span aria-hidden="true">▾</span></button>
+    <div class="pbody">
+      <div class="tabs" role="tablist" aria-label="Pilih alat analisis">
+        <button role="tab" type="button" data-tool="voronoi" aria-selected="true"><b>1</b>Wilayah layanan</button>
+        <button role="tab" type="button" data-tool="heat" aria-selected="false"><b>2</b>Kepadatan</button>
+        <button role="tab" type="button" data-tool="mclp" aria-selected="false"><b>3</b>Lokasi baru</button>
+        <button role="tab" type="button" data-tool="area" aria-selected="false"><b>4</b>Analisis area</button>
+      </div>
+
+      <section class="box tool" id="tool-voronoi">
+        <h2>Wilayah layanan (Voronoi / Thiessen)</h2>
+        <p class="hint">Setiap titik wilayah dibagi ke faskes terdekat. Warna = jumlah penduduk yang dilayani satu faskes.</p>
+        <select id="v-set" aria-label="Himpunan faskes">
+          <option value="puskesmas">Puskesmas</option>
+          <option value="rs">Rumah sakit</option>
+          <option value="semua">Semua faskes (RS + puskesmas + klinik)</option>
+        </select>
+        <div class="legend" id="v-legend"></div>
+      </section>
+
+      <section class="box tool" id="tool-heat" hidden>
+        <h2>Peta kepadatan (kernel density)</h2>
+        <p class="hint">Permukaan halus dari grid 400 m. Merah/oranye = nilai tinggi.</p>
+        <select id="h-layer" aria-label="Lapisan kepadatan">
+          <option value="gap">Indeks kesenjangan (penduduk padat, faskes jarang)</option>
+          <option value="kde">Kepadatan faskes</option>
+          <option value="pop">Kepadatan penduduk</option>
+        </select>
+        <label class="lbl-s" for="h-bw">Bandwidth kernel <output id="h-bw-o">2 km</output></label>
+        <input type="range" id="h-bw" min="1" max="5" step="0.5" value="2">
+        <div class="legend" id="h-legend"></div>
+      </section>
+
+      <section class="box tool" id="tool-mclp" hidden>
+        <h2>Rekomendasi lokasi puskesmas baru</h2>
+        <p class="hint">Optimasi <i>maximal covering location</i>: mencari titik yang menjangkau penduduk terbanyak yang belum terlayani.</p>
+        <label class="lbl-s" for="m-n">Jumlah puskesmas baru <output id="m-n-o">5</output></label>
+        <input type="range" id="m-n" min="1" max="15" step="1" value="5">
+        <label class="lbl-s" for="m-r">Radius layanan <output id="m-r-o">2 km</output></label>
+        <input type="range" id="m-r" min="1" max="5" step="0.5" value="2">
+        <label class="chk"><input type="checkbox" id="m-rs" checked>RS ikut dihitung sebagai layanan yang sudah ada</label>
+        <button class="btn acc wide" id="m-run" type="button">Hitung rekomendasi</button>
+      </section>
+
+      <section class="box tool" id="tool-area" hidden>
+        <h2>Analisis area (spatial query)</h2>
+        <p class="hint">Klik titik-titik di peta untuk menggambar poligon, lalu tekan <b>Selesai</b>. Hasil: luas, keliling, estimasi penduduk dan faskes di dalamnya.</p>
+        <div class="row2">
+          <button class="btn acc" id="a-draw" type="button">Mulai gambar</button>
+          <button class="btn ghost" id="a-done" type="button" disabled>Selesai</button>
+          <button class="btn ghost" id="a-clear" type="button">Hapus</button>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>Lapisan</h2>
+        <label class="chk"><input type="checkbox" id="t-rs" checked><i class="dot rs"></i>Rumah sakit <small id="c-rs"></small></label>
+        <label class="chk"><input type="checkbox" id="t-puskesmas" checked><i class="dot pk"></i>Puskesmas <small id="c-puskesmas"></small></label>
+        <label class="chk"><input type="checkbox" id="t-klinik"><i class="dot kl"></i>Klinik <small id="c-klinik"></small></label>
+        <label class="chk"><input type="checkbox" id="show-flag" checked>Tandai kecamatan tanpa data puskesmas</label>
+        <input type="search" id="q" placeholder="Cari faskes/kecamatan" autocomplete="off" aria-label="Cari faskes atau kecamatan">
+        <ul class="hits" id="hits"></ul>
+      </section>
+    </div>
+  </aside>
+
+  <aside class="detail float-r" id="detail"></aside>
+
+  <div class="tour" id="tour" hidden>
+    <div class="tour-head"><span id="tour-n"></span><button class="x" id="tour-x" type="button" aria-label="Tutup presentasi">✕</button></div>
+    <h2 id="tour-t"></h2>
+    <p id="tour-p"></p>
+    <div class="tour-nav">
+      <button class="btn ghost" id="tour-prev" type="button">← Sebelumnya</button>
+      <div class="pips" id="tour-pips"></div>
+      <button class="btn acc" id="tour-next" type="button">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="zoomhint" id="zoomhint"><button type="button" id="z-world">Dunia</button><button type="button" id="z-id">Indonesia</button><button type="button" id="z-tng">Tangerang Raya</button></div>
+</section>
+
+<p class="wrap note">Titik faskes dari OpenStreetMap (diunduh 20–22 Des 2026). OSM baru memetakan 47 puskesmas, padahal Kemenkes mencatat sekitar 100 puskesmas di tiga daerah ini. Kecamatan bergaris putus-putus belum punya titik puskesmas, jadi beban layanan dan rekomendasi di sekitarnya perlu dibaca dengan hati-hati.</p>
+
+<section class="band">
+  <div class="wrap">
+    <h2 id="band-title">Faskes dengan beban penduduk terbesar</h2>
+    <p class="muted" id="band-sub"></p>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<section class="wrap method">
+  <h2>Metode analisis</h2>
+  <div class="cols">
+    <div>
+      <h3>1. Voronoi / Thiessen</h3>
+      <p>Poligon Thiessen membagi wilayah sehingga setiap titik masuk ke faskes terdekat. Penduduk dari grid 400 m dijumlahkan per poligon untuk mendapatkan beban layanan tiap faskes.</p>
+    </div>
+    <div>
+      <h3>2. Kernel density</h3>
+      <p>Setiap faskes memancarkan kernel Gaussian dengan bandwidth yang bisa diatur. Indeks kesenjangan = kepadatan penduduk (dinormalisasi) × (1 − kepadatan faskes dinormalisasi).</p>
+    </div>
+    <div>
+      <h3>3. Maximal covering location</h3>
+      <p>Algoritma greedy: dari 8.598 sel kandidat, pilih sel yang menjangkau penduduk belum terlayani terbanyak dalam radius, tandai terlayani, ulangi sebanyak N puskesmas.</p>
+    </div>
+    <div>
+      <h3>4. Spatial query</h3>
+      <p>Poligon gambaran pengguna diuji point-in-polygon terhadap sel grid dan titik faskes. Luas dan keliling dihitung dengan proyeksi lokal dan rumus haversine.</p>
+    </div>
+  </div>
+  <h3 class="sub-h">Data &amp; keterbatasan</h3>
+  <p class="src">Batas kecamatan &amp; provinsi: Kemendagri (repo <a href="https://github.com/Alf-Anas/batas-administrasi-indonesia">batas-administrasi-indonesia</a>). Negara dunia: Natural Earth (world-atlas). Penduduk: BPS, Sensus Penduduk 2020, diasumsikan merata dalam kecamatan. Faskes: <a href="https://www.openstreetmap.org">OpenStreetMap</a>, dibersihkan dari posyandu, apotek, lab dan duplikat. Semua jarak adalah garis lurus, bukan rute jalan.</p>
+</section>
+
+<footer class="wrap foot">
+  <p>Peta dasar © OpenStreetMap contributors © CARTO · Natural Earth · Batas wilayah: Kemendagri · Data faskes © OpenStreetMap (ODbL) · Penduduk: BPS SP2020.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
