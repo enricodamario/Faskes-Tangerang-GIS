@@ -32,10 +32,18 @@ k['kepadatan']=(k.penduduk/k.luas_km2).round(0)
 rows=[l.rstrip('\n').split('|') for l in open(os.path.join(HERE,'input','faskes_osm.txt'),encoding='utf8') if l.strip()]
 f=pd.DataFrame(rows,columns=['lon','lat','amenity','nama'])
 f[['lon','lat']]=f[['lon','lat']].astype(float)
+f['sumber']='OpenStreetMap'
+# titik OSM yang keliru: Puskesmas Panongan ganda (~1,3 km dari lokasi sebenarnya di dekat kantor kecamatan)
+f=f[~((f.nama=='Puskesmas Panongan')&((f.lon-106.52216).abs()<1e-4))]
+# puskesmas hasil geokode nama resmi (Perwal/Dinkes) lewat Google Maps -> diletakkan di depan agar menang saat dedupe
+gc=pd.read_csv(os.path.join(HERE,'input','puskesmas_geocode.tsv'),sep='\t')
+gc=pd.DataFrame({'lon':gc.lon,'lat':gc.lat,'amenity':'clinic','nama':gc.nama,'sumber':'Geokode nama resmi (Google Maps)'})
+f=pd.concat([gc,f],ignore_index=True)
 drop=re.compile(r'universitas|totok|akupunktur|^uks|posbindu|polindes|^smiling$|^igd ',re.I)
 f=f[~f.nama.str.contains(drop)]
 def cls(r):
     n=r.nama.lower()
+    if re.search(r'pembantu|pustu',n): return 'klinik'   # puskesmas pembantu bukan puskesmas induk
     if re.search(r'puske?s?mas|pusk?emas',n): return 'puskesmas'
     if re.search(r'\b(rs|rsu|rsia|rsud|rsb|rsi|rsup)\b|rumah sakit|hospital|rumah bersalin',n) and 'clinic' not in n and 'klinik' not in n: return 'rs'
     return 'klinik'
@@ -49,7 +57,8 @@ for i in range(len(gu)):
     dup=False
     for j in keep:
         d=pts[i].distance(pts[j])
-        if (J[i]==J[j] and J[i]!='klinik' and d<80) or (N[i]==N[j] and d<150): dup=True;break
+        lim=250 if J[i]=='puskesmas' else 80   # titik geokode vs OSM untuk puskesmas yang sama bisa selisih ratusan meter
+        if (J[i]==J[j] and J[i]!='klinik' and d<lim) or (N[i]==N[j] and d<150): dup=True;break
     if not dup: keep.append(i)
 g=g.iloc[keep].reset_index(drop=True)
 g['id']=range(1,len(g)+1)
@@ -101,7 +110,7 @@ kk['geometry']=kk.to_crs(32748).simplify(40).to_crs(4326)
 kk.to_file(OUT+'kecamatan.geojson',driver='GeoJSON',COORDINATE_PRECISION=5)
 outline=gpd.GeoDataFrame({'nama':['Tangerang Raya']},geometry=[__import__('shapely').geometry.Polygon(max((lambda u: list(u.geoms) if u.geom_type=='MultiPolygon' else [u])(kk.to_crs(32748).buffer(60).union_all().buffer(-60)),key=lambda q:q.area).exterior).simplify(40)],crs=32748).to_crs(4326)
 outline.to_file(OUT+'batas_luar.geojson',driver='GeoJSON',COORDINATE_PRECISION=5)
-ff=g[['id','nama','jenis','kecamatan','wilayah','geometry']]
+ff=g[['id','nama','jenis','kecamatan','wilayah','sumber','geometry']]
 ff.to_file(OUT+'faskes.geojson',driver='GeoJSON',COORDINATE_PRECISION=5)
 json.dump(grid,open(OUT+'grid.json','w'),separators=(',',':'))
 print(kk.drop(columns='geometry').sort_values('rata_jarak_puskesmas_km').to_string())

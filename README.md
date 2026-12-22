@@ -23,7 +23,7 @@ data/
   konteks.geojson     19 kab/kota di sekitar Tangerang Raya
   batas_luar.geojson  batas luar Tangerang Raya (sorotan)
   kecamatan.geojson   49 kecamatan + penduduk SP2020, luas, kepadatan
-  faskes.geojson      193 titik faskes (80 RS, 47 puskesmas, 66 klinik) dari OSM
+  faskes.geojson      262 titik faskes (80 RS, 115 puskesmas, 67 klinik); kolom `sumber` = OSM atau geokode
   layanan.geojson     poligon Thiessen untuk 3 himpunan (puskesmas, rs, semua) + penduduk dilayani
   grid.json           8.598 sel 400 m: [lon, lat, kecamatan, penduduk, jarak RS/puskesmas/klinik (x10 m), ix, iy]
 scripts/
@@ -44,17 +44,18 @@ Deploy: upload folder ke GitHub → vercel.com → Add New → Project → Frame
 
 ## Tips presentasi
 
-1. Buka hasil deploy Vercel (peta jalan CARTO tampil di sana), klik **Layar penuh**, lalu **Mulai presentasi**.
+1. Buka hasil deploy Vercel (peta dasar Esri tampil di sana), klik **Layar penuh**, lalu **Mulai presentasi**.
 2. Tur dimulai dari skala Asia Tenggara lalu masuk ke Tangerang, lalu demo keempat alat satu per satu.
 3. Setelah tur, demo langsung: ganti himpunan Voronoi ke RS, geser bandwidth kernel, ubah jumlah puskesmas baru, dan gambar area di lokasi yang dikenal audiens.
 4. Sampaikan keterbatasan data (langkah 7) sebagai temuan.
 
 ## Keterbatasan
 
-- OSM baru memetakan 47 puskesmas, padahal Kemenkes mencatat sekitar 100 di tiga daerah ini. 21 kecamatan belum punya titik puskesmas, sehingga beban Voronoi dan rekomendasi di sekitarnya terlalu tinggi.
+- Puskesmas sudah dilengkapi: 115 dari 118 puskesmas resmi terpetakan (Kota Tangerang 39/39, Tangsel 33/35, Kab. Tangerang 43/44). 76 di antaranya digeokode dari nama resmi lewat Google Maps (`scripts/input/puskesmas_geocode.tsv`), sisanya dari OSM. Lokasi hasil geokode akurat sampai tingkat gedung, tetapi tetap layak dicek ulang.
+- RS dan klinik masih dari OSM saja, jadi jumlah klinik kemungkinan lebih sedikit dari kenyataan.
 - Penduduk diasumsikan merata dalam kecamatan (SP2020).
 - Semua jarak garis lurus, bukan rute jalan.
 
 ## Sumber data
 
-Batas wilayah: Kemendagri (repo Alf-Anas/batas-administrasi-indonesia). Negara dunia: Natural Earth (npm world-atlas). Penduduk: BPS, Sensus Penduduk 2020. Faskes: OpenStreetMap (ODbL), Overpass API, 20–22 Des 2026.
+Batas wilayah: Kemendagri (repo Alf-Anas/batas-administrasi-indonesia). Negara dunia: Natural Earth (npm world-atlas). Penduduk: BPS, Sensus Penduduk 2020. Faskes: OpenStreetMap (ODbL), Overpass API, 20–22 Des 2026; koordinat puskesmas tambahan dari Google Maps (Des 2026).

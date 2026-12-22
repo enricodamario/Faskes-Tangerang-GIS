@@ -84,11 +84,11 @@ function drawPoints() {
 function popFas(f) {
   if (drawing) return;
   const v = ['puskesmas', 'rs', 'semua'].map(s => VOR[s].find(x => x.properties.fid === f.id)).find(Boolean);
-  L.popup().setLatLng([f.lat, f.lon]).setContent(`<b>${esc(f.nama)}</b><br>${TYPES[f.jenis].label} · Kec. ${esc(f.kecamatan)}${v ? `<br>Wilayah layanan: ≈ ${fmt(v.properties.penduduk)} jiwa, ${fmt(v.properties.luas_km2, 1)} km²` : ''}`).openOn(map);
+  L.popup().setLatLng([f.lat, f.lon]).setContent(`<b>${esc(f.nama)}</b><br>${TYPES[f.jenis].label} · Kec. ${esc(f.kecamatan)}<br><small>Sumber titik: ${esc(f.sumber || 'OpenStreetMap')}</small>${v ? `<br>Wilayah layanan: ≈ ${fmt(v.properties.penduduk)} jiwa, ${fmt(v.properties.luas_km2, 1)} km²` : ''}`).openOn(map);
 }
 function kecStyle(f) {
-  const s = kstat[f.properties._i], flag = s.flag && $('show-flag').checked;
-  return {fill: tool !== 'voronoi', fillOpacity: 0, color: flag ? '#10223a' : '#10223a', weight: flag ? 2 : .8, opacity: flag ? .85 : .35, dashArray: flag ? '6 5' : null};
+  const flag = kstat[f.properties._i].flag;
+  return {fill: tool !== 'voronoi', fillOpacity: 0, color: '#10223a', weight: flag ? 2 : .8, opacity: flag ? .85 : .35, dashArray: flag ? '6 5' : null};
 }
 
 // ---------- 1. Voronoi ----------
@@ -174,7 +174,7 @@ function runHeat() {
     <h3>Kecamatan dengan nilai rata-rata tertinggi</h3><ol class="rank">${ks.slice(0, 6).map((s, j) => `<li data-i="${s.i}"><b class="n">${j + 1}</b><span>${esc(s.p.nama)}<small>${esc(s.p.wilayah)}</small></span><em>${fmt(s.v * 100)}</em></li>`).join('')}</ol>
     <p class="muted" style="font-size:12px;margin-top:8px">Skala 0–100 relatif terhadap sel tertinggi.</p>`;
   $('detail').querySelectorAll('.rank li').forEach(li => li.onclick = () => zoomKec(+li.dataset.i));
-  bars(`Ranking kecamatan: ${name.toLowerCase()}`, 'Rata-rata nilai sel grid di tiap kecamatan (0–100). Batang bergaris = kecamatan tanpa titik puskesmas di OSM.',
+  bars(`Ranking kecamatan: ${name.toLowerCase()}`, 'Rata-rata nilai sel grid di tiap kecamatan (0–100).',
     ks.slice(0, 16).map(s => ({name: s.p.nama, sub: s.p.wilayah.replace('Kabupaten ', 'Kab. '), v: s.v, label: fmt(s.v * 100), flag: s.flag, go: () => zoomKec(s.i)})));
   return {layer, top: ks.slice(0, 3).map(s => s.p.nama)};
 }
@@ -295,11 +295,19 @@ function search() {
 
 // ---------- presentasi ----------
 const NAMA_NEGARA = {Indonesia: 'Indonesia', Malaysia: 'Malaysia', Australia: 'Australia', Philippines: 'Filipina', Thailand: 'Thailand', Vietnam: 'Vietnam', 'Papua New Guinea': 'Papua Nugini', China: 'Tiongkok', India: 'India', Japan: 'Jepang', Myanmar: 'Myanmar', Cambodia: 'Kamboja', Laos: 'Laos', 'Timor-Leste': 'Timor Leste', Brunei: 'Brunei', 'United States of America': 'Amerika Serikat', Russia: 'Rusia', Brazil: 'Brasil', Canada: 'Kanada', 'South Africa': 'Afrika Selatan', Egypt: 'Mesir', 'Saudi Arabia': 'Arab Saudi', France: 'Prancis', Germany: 'Jerman', Mexico: 'Meksiko', Argentina: 'Argentina', 'New Zealand': 'Selandia Baru', 'Sri Lanka': 'Sri Lanka', Bangladesh: 'Bangladesh', Pakistan: 'Pakistan', Iran: 'Iran', Turkey: 'Turki', Nigeria: 'Nigeria', Kenya: 'Kenya', 'South Korea': 'Korea Selatan', Mongolia: 'Mongolia', Kazakhstan: 'Kazakhstan', Algeria: 'Aljazair', Peru: 'Peru', Colombia: 'Kolombia', 'United Kingdom': 'Britania Raya', Spain: 'Spanyol', Italy: 'Italia'};
+// jumlah puskesmas resmi per daerah (Metro TV 2025: Kota Tangerang 39; Antara: Tangsel 35; detik/RRI: Kab. Tangerang 44)
+const RESMI = [['Kota Tangerang', 'Kota Tangerang', 39], ['Kota Tangerang Selatan', 'Tangsel', 35], ['Kabupaten Tangerang', 'Kab. Tangerang', 44]];
+const lengkap = () => RESMI.map(([w, short, resmi]) => ({w, short, resmi, n: F.filter(f => f.jenis === 'puskesmas' && f.wilayah === w).length}));
+function renderLengkap() {
+  $('lengkap').innerHTML = '<b>Kelengkapan data puskesmas</b>' + lengkap().map(x => { const p = Math.min(100, 100 * x.n / x.resmi);
+    return `<div class="lk"><span>${esc(x.short)}</span><span class="t"><i style="width:${p.toFixed(0)}%"></i></span><span class="v">${x.n}/${x.resmi}</span></div>`; }).join('') +
+    '<small>Terpetakan / jumlah resmi. Titik dari OSM + geokode nama resmi.</small>';
+}
 const STEPS = [
   {t: 'Dari peta dunia ke Tangerang Raya', go() { setTool('voronoi', false); toolL.clearLayers(); setDetail('<h2>Tangerang Raya</h2><p class="sub">Provinsi Banten, Indonesia</p><p style="font-size:14px">Kota Tangerang, Kabupaten Tangerang dan Kota Tangerang Selatan: wilayah penyangga di sisi barat Jakarta.</p>'); map.flyTo([-3, 112], 4.5, {duration: 1.4}); },
    p() { return `Peta ini bisa di-zoom keluar sampai skala dunia. Tangerang Raya berada di Provinsi Banten, di sisi barat Jakarta: <b>3 daerah, 49 kecamatan, ${fmt(totalPop() / 1e6, 2)} juta jiwa</b> (Sensus 2020). Pertanyaannya: apakah fasilitas kesehatannya tersebar sesuai sebaran penduduk?`; }},
   {t: 'Sebaran fasilitas kesehatan', go() { setTool('voronoi', false); toolL.clearLayers(); ['rs', 'puskesmas', 'klinik'].forEach(t => $('t-' + t).checked = true); drawPoints(); fitTng();
-     setDetail(`<h2>${F.length} faskes terpetakan</h2><p class="sub">OpenStreetMap, Des 2026</p><div class="stats">${Object.keys(TYPES).map(t => `<div><b>${F.filter(f => f.jenis === t).length}</b><span>${TYPES[t].label.toLowerCase()}</span></div>`).join('')}</div>`); },
+     setDetail(`<h2>${F.length} faskes terpetakan</h2><p class="sub">OpenStreetMap + geokode nama resmi puskesmas, Des 2026</p><div class="stats">${Object.keys(TYPES).map(t => `<div><b>${F.filter(f => f.jenis === t).length}</b><span>${TYPES[t].label.toLowerCase()}</span></div>`).join('')}</div>`); },
    p() { const kota = F.filter(f => f.wilayah !== 'Kabupaten Tangerang').length, lk = K.filter(k => k.properties.wilayah !== 'Kabupaten Tangerang').reduce((a, k) => a + k.properties.luas_km2, 0), la = K.reduce((a, k) => a + k.properties.luas_km2, 0);
      return `Terpetakan ${F.length} faskes: ${F.filter(f => f.jenis === 'rs').length} RS, ${F.filter(f => f.jenis === 'puskesmas').length} puskesmas, ${F.filter(f => f.jenis === 'klinik').length} klinik. <b>${fmt(100 * kota / F.length)}%</b> menumpuk di Kota Tangerang dan Tangsel, padahal luasnya hanya <b>${fmt(100 * lk / la)}%</b> dari wilayah.`; }},
   {t: 'Alat 1 · Wilayah layanan (Voronoi)', go() { $('t-klinik').checked = false; drawPoints(); $('v-set').value = 'puskesmas'; this._r = setTool('voronoi'); fitTng(); },
@@ -310,9 +318,9 @@ const STEPS = [
    p() { const r = this._r; return `Algoritma maximal covering memilih ${r.N} lokasi puskesmas baru (radius ${km(r.Rk)} km). Cakupan penduduk naik dari <b>${fmt(r.p0)}%</b> menjadi <b>${fmt(r.p1)}%</b> (+${rb(r.add)} jiwa). Usulan jatuh di ${r.kec.map(esc).join(', ')}.`; }},
   {t: 'Alat 4 · Analisis area', go() { setTool('area'); $('a-draw').textContent = 'Gambar ulang'; this._r = analyseArea([[-6.03, 106.50], [-6.03, 106.66], [-6.11, 106.66], [-6.11, 106.50]], true); },
    p() { const r = this._r; return `Contoh poligon di pesisir utara: luas <b>${fmt(r.area)} km²</b>, ≈ <b>${rb(r.pop)} jiwa</b>, tetapi yang terpetakan di dalamnya hanya ${r.pk} puskesmas dan ${r.rs} rumah sakit. Audiens bisa menggambar area apa pun dan langsung melihat angkanya.`; }},
-  {t: 'Kesimpulan & catatan data', go() { $('h-layer').value = 'gap'; setTool('heat'); $('show-flag').checked = true; kecL.setStyle(kecStyle); fitTng(); },
-   p() { const nf = kstat.filter(s => s.flag).length, h = STEPS[3]._r, m = STEPS[4]._r;
-     return `Dua sudut pandang prioritas: kesenjangan tertinggi di kecamatan padat (<b>${(h?.top || []).map(esc).join(', ')}</b>), sedangkan optimasi cakupan memilih <b>${(m?.kec || []).map(esc).join(', ')}</b>. Catatan: <b>${nf} kecamatan</b> bergaris putus-putus belum punya titik puskesmas di OSM, jadi sebagian kesenjangan adalah <b>kesenjangan data</b>. Langkah lanjut: verifikasi dengan data Dinas Kesehatan.`; }}];
+  {t: 'Kesimpulan & catatan data', go() { $('h-layer').value = 'gap'; setTool('heat'); fitTng(); },
+   p() { const h = STEPS[3]._r, m = STEPS[4]._r, L = lengkap(), tm = L.reduce((a, x) => a + x.n, 0), tr = L.reduce((a, x) => a + x.resmi, 0);
+     return `Dua sudut pandang prioritas: kesenjangan tertinggi di kecamatan padat (<b>${(h?.top || []).map(esc).join(', ')}</b>), sedangkan optimasi cakupan memilih <b>${(m?.kec || []).map(esc).join(', ')}</b>. Data puskesmas sudah dilengkapi dari daftar resmi: <b>${tm} dari ${tr}</b> puskesmas terpetakan (${L.map(x => `${esc(x.short)} ${x.n}/${x.resmi}`).join(', ')}), dan setiap kecamatan kini punya minimal satu puskesmas. Langkah lanjut: tambahkan kapasitas layanan (jumlah dokter, jam buka) dari Dinas Kesehatan.`; }}];
 let step = -1;
 const totalPop = () => K.reduce((a, k) => a + k.properties.penduduk, 0);
 function setDetail(h) { $('detail').innerHTML = h; }
@@ -334,7 +342,7 @@ Promise.all(['kecamatan.geojson', 'faskes.geojson', 'grid.json', 'konteks.geojso
   F = fj.features.map(f => ({...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], kode: kecOf[f.properties.kecamatan]}));
   kstat = K.map(k => ({flag: !F.some(f => f.jenis === 'puskesmas' && f.kode === k.properties.kode)}));
   vj.features.forEach(f => (VOR[f.properties.set] ||= []).push(f));
-  buildLattice();
+  buildLattice(); renderLengkap();
 
   // peta dasar: dunia → provinsi → kab/kota sekitar
   const world = unwrap(topojson.feature(wj, wj.objects.countries));
@@ -379,7 +387,6 @@ Promise.all(['kecamatan.geojson', 'faskes.geojson', 'grid.json', 'konteks.geojso
   ['m-n', 'm-r'].forEach(id => $(id).addEventListener('input', () => { $('m-n-o').textContent = $('m-n').value; $('m-r-o').textContent = km(+$('m-r').value) + ' km'; deb(rerun)(); }));
   $('m-rs').onchange = rerun; $('m-run').onclick = rerun;
   ['t-rs', 't-puskesmas', 't-klinik'].forEach(id => $(id).addEventListener('change', () => { drawPoints(); if (tool === 'heat') rerun(); }));
-  $('show-flag').onchange = () => kecL.setStyle(kecStyle);
   $('a-draw').onclick = () => { if (tool !== 'area') setTool('area'); startDraw(); };
   $('a-done').onclick = finishDraw;
   $('a-clear').onclick = () => { drawing = false; drawL.clearLayers(); lastArea = null; map.doubleClickZoom.enable(); map.getContainer().style.cursor = ''; $('a-draw').textContent = 'Mulai gambar'; $('a-done').disabled = true; areaIntro(); };

@@ -93,7 +93,7 @@
         <label class="chk"><input type="checkbox" id="t-rs" checked><i class="dot rs"></i>Rumah sakit <small id="c-rs"></small></label>
         <label class="chk"><input type="checkbox" id="t-puskesmas" checked><i class="dot pk"></i>Puskesmas <small id="c-puskesmas"></small></label>
         <label class="chk"><input type="checkbox" id="t-klinik"><i class="dot kl"></i>Klinik <small id="c-klinik"></small></label>
-        <label class="chk"><input type="checkbox" id="show-flag" checked>Tandai kecamatan tanpa data puskesmas</label>
+        <div class="lengkap" id="lengkap"></div>
         <input type="search" id="q" placeholder="Cari faskes/kecamatan" autocomplete="off" aria-label="Cari faskes atau kecamatan">
         <ul class="hits" id="hits"></ul>
       </section>
@@ -116,7 +116,7 @@
   <div class="zoomhint" id="zoomhint"><button type="button" id="z-world">Dunia</button><button type="button" id="z-id">Indonesia</button><button type="button" id="z-tng">Tangerang Raya</button></div>
 </section>
 
-<p class="wrap note">Titik faskes dari OpenStreetMap (diunduh 20–22 Des 2026). OSM baru memetakan 47 puskesmas, padahal Kemenkes mencatat sekitar 100 puskesmas di tiga daerah ini. Kecamatan bergaris putus-putus belum punya titik puskesmas, jadi beban layanan dan rekomendasi di sekitarnya perlu dibaca dengan hati-hati.</p>
+<p class="wrap note">Titik RS dan klinik dari OpenStreetMap (diunduh 20–22 Des 2026). Titik puskesmas dilengkapi dari daftar resmi (Perwal Kota Tangerang, Dinkes Tangsel, Dinkes Kab. Tangerang) lalu digeokode lewat Google Maps, sehingga kini 115 dari 118 puskesmas resmi terpetakan dan setiap kecamatan punya minimal satu puskesmas. Puskesmas pembantu (pustu) tidak dihitung sebagai puskesmas induk.</p>
 
 <section class="band">
   <div class="wrap">
@@ -147,11 +147,11 @@
     </div>
   </div>
   <h3 class="sub-h">Data &amp; keterbatasan</h3>
-  <p class="src">Batas kecamatan &amp; provinsi: Kemendagri (repo <a href="https://github.com/Alf-Anas/batas-administrasi-indonesia">batas-administrasi-indonesia</a>). Negara dunia: Natural Earth (world-atlas). Penduduk: BPS, Sensus Penduduk 2020, diasumsikan merata dalam kecamatan. Faskes: <a href="https://www.openstreetmap.org">OpenStreetMap</a>, dibersihkan dari posyandu, apotek, lab dan duplikat. Semua jarak adalah garis lurus, bukan rute jalan.</p>
+  <p class="src">Batas kecamatan &amp; provinsi: Kemendagri (repo <a href="https://github.com/Alf-Anas/batas-administrasi-indonesia">batas-administrasi-indonesia</a>). Negara dunia: Natural Earth (world-atlas). Penduduk: BPS, Sensus Penduduk 2020, diasumsikan merata dalam kecamatan. Faskes: <a href="https://www.openstreetmap.org">OpenStreetMap</a>, dibersihkan dari posyandu, apotek, lab dan duplikat; 76 puskesmas yang belum ada di OSM ditambahkan dari daftar resmi Dinas Kesehatan/Perwal dan koordinatnya diambil dari Google Maps. Semua jarak adalah garis lurus, bukan rute jalan.</p>
 </section>
 
 <footer class="wrap foot">
-  <p>Peta dasar © Esri, HERE, Garmin, © OpenStreetMap contributors · Natural Earth · Batas wilayah: Kemendagri · Data faskes © OpenStreetMap (ODbL) · Penduduk: BPS SP2020.</p>
+  <p>Peta dasar © Esri, HERE, Garmin, © OpenStreetMap contributors · Natural Earth · Batas wilayah: Kemendagri · Data faskes © OpenStreetMap (ODbL) + geokode Google Maps · Penduduk: BPS SP2020.</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
