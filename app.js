@@ -323,7 +323,7 @@ function tourEnd() { $('tour').hidden = true; step = -1; }
 
 // ---------- boot ----------
 async function load(u) { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); }
-Promise.all(['kecamatan.geojson', 'faskes.geojson', 'grid.json', 'konteks.geojson', 'batas_luar.geojson', 'layanan.geojson', 'provinsi.geojson', 'dunia.topojson'].map(f => load('data/' + f)))
+Promise.all(['kecamatan.geojson', 'faskes.geojson', 'grid.json', 'konteks.geojson', 'batas_luar.geojson', 'layanan.geojson', 'provinsi.geojson', 'dunia.topojson'].map(f => load(f)))
 .then(([kj, fj, gj, cj, oj, vj, pj, wj]) => {
   K = kj.features; G = gj.cells; GM = gj;
   K.forEach((k, i) => { k.properties._i = i; kecOf[k.properties.nama] = k.properties.kode; });
